@@ -78,7 +78,7 @@ B = np.random.rand(7, 7).astype(np.float32)
 C = np.zeros_like(A)
 start = time.time(); lib.convolve_gpu(A, B, C, 13000); end = time.time()
 print(f"Runtime: {end - start:.3f}s")
-'''
+
 
 ## 🔬 Analysis & Learnings
 
@@ -87,7 +87,6 @@ print(f"Runtime: {end - start:.3f}s")
 - **cuBLAS Outperforms Custom Kernels:** Tensor cores, warp-level scheduling, and vectorized instructions give cuBLAS a clear advantage at scale.  
 - **Python Integration Works:** Using `ctypes` and shared libraries allows lightweight ML pipelines to tap into CUDA performance without recompilation.  
 - **Transfer Overhead Matters:** For small matrices or images, GPU copy time can dominate; efficient batching mitigates this.
-
 
 ## 🧠 Insights
 > "Optimizing for GPUs isn’t just about raw FLOPs — it’s about *managing data flow, memory access, and parallel efficiency.*"
