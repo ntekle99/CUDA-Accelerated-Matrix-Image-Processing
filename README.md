@@ -84,7 +84,6 @@ This project solidified my understanding of:
 **Hardware:** NVIDIA Tesla T4 / V100  
 **Platform:** Google Cloud Compute Engine (Ubuntu 20.04)
 
-
 ## 🧰 Repository Structure
 ```bash
 gpu-matrix-convolution/
@@ -97,7 +96,7 @@ gpu-matrix-convolution/
 ├── libconvolve.so            # Shared library for Python
 ├── benchmark_all.py          # Python benchmarking script
 └── benchmark_v2.sh           # Bash script for matrix benchmarks
-'''
+```
 
 ## 📈 Future Work
 - Add **multi-GPU scaling** via CUDA streams and unified memory.  
