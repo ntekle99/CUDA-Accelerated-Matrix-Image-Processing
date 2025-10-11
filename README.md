@@ -1,13 +1,4 @@
 # ⚡ GPU-Accelerated Matrix Multiplication & Image Convolution
-*Author: [Noah S. Tekle](https://github.com/ntekle99) • ML Systems Engineer*
-
-![C](https://img.shields.io/badge/Language-C-blue)
-![CUDA](https://img.shields.io/badge/CUDA-12.x-green)
-![Python](https://img.shields.io/badge/Python-3.10-yellow)
-![GPU](https://img.shields.io/badge/Hardware-NVIDIA%20Tesla%20T4/V100-76B900)
-![Platform](https://img.shields.io/badge/Platform-Google%20Cloud-4285F4)
-
----
 
 ## 🧠 Overview
 This project explores **high-performance GPU computing** through **matrix multiplication** and **2D image convolution** using CUDA, cuBLAS, and Python integration via shared libraries.
@@ -16,7 +7,6 @@ I implemented and benchmarked multiple versions of matrix multiplication — fro
 
 > 💡 The goal: demonstrate how **GPU memory hierarchies, shared memory tiling, and kernel-level optimization** can yield thousand-fold speedups over traditional CPU implementations.
 
----
 
 ## ⚙️ Key Features
 
@@ -29,7 +19,6 @@ I implemented and benchmarked multiple versions of matrix multiplication — fro
 | **CUDA Convolution** | GPU-accelerated blur and edge detection filters | Up to 130× faster than CPU convolution |
 | **Python Shared Library (`libconvolve.so`)** | Exposed CUDA kernels to Python for rapid prototyping | Seamless GPU acceleration in NumPy-style workflows |
 
----
 
 ## 📊 Performance Summary
 
@@ -45,7 +34,6 @@ I implemented and benchmarked multiple versions of matrix multiplication — fro
 > ⚙️ **Result:** GPU achieved up to **10,000× speedup** over CPU.  
 > Shared-memory tiling yielded ~1.6× faster runtime vs naïve CUDA kernels.
 
----
 
 ### 🖼️ Image Convolution
 
@@ -59,7 +47,6 @@ Performed 2D convolution on images up to **13,000×13,000 pixels** for blur and 
 
 > 🧩 The Python wrapper version ran **>150× faster than CPU** and **~10× faster than native CUDA binaries**, thanks to efficient GPU memory handling and minimal host-device transfer overhead.
 
----
 
 ## 🧩 Implementation Details
 
@@ -91,7 +78,7 @@ B = np.random.rand(7, 7).astype(np.float32)
 C = np.zeros_like(A)
 start = time.time(); lib.convolve_gpu(A, B, C, 13000); end = time.time()
 print(f"Runtime: {end - start:.3f}s")
-
+'''
 
 ## 🔬 Analysis & Learnings
 
@@ -101,7 +88,6 @@ print(f"Runtime: {end - start:.3f}s")
 - **Python Integration Works:** Using `ctypes` and shared libraries allows lightweight ML pipelines to tap into CUDA performance without recompilation.  
 - **Transfer Overhead Matters:** For small matrices or images, GPU copy time can dominate; efficient batching mitigates this.
 
----
 
 ## 🧠 Insights
 > "Optimizing for GPUs isn’t just about raw FLOPs — it’s about *managing data flow, memory access, and parallel efficiency.*"
@@ -111,7 +97,6 @@ This project solidified my understanding of:
 - Trade-offs between compute intensity and data transfer overhead.  
 - Extending C/CUDA performance into Python ML environments.
 
----
 
 ## 🛠️ Tech Stack
 **Languages:** C, CUDA C++, Python  
@@ -119,7 +104,6 @@ This project solidified my understanding of:
 **Hardware:** NVIDIA Tesla T4 / V100  
 **Platform:** Google Cloud Compute Engine (Ubuntu 20.04)
 
----
 
 ## 🧰 Repository Structure
 ```bash
@@ -133,24 +117,10 @@ gpu-matrix-convolution/
 ├── libconvolve.so            # Shared library for Python
 ├── benchmark_all.py          # Python benchmarking script
 └── benchmark_v2.sh           # Bash script for matrix benchmarks
-
----
+'''
 
 ## 📈 Future Work
 - Add **multi-GPU scaling** via CUDA streams and unified memory.  
 - Integrate **cuDNN** for more advanced convolution pipelines.  
 - Explore **quantized kernels** and TensorRT deployment for inference acceleration.  
 - Build a **Flask-based web demo** showcasing GPU-accelerated image filters in real time.
-
----
-
-## 👤 Author
-**Noah S. Tekle**  
-📍 Los Angeles, CA  
-🎓 B.S./M.S. Electrical & Computer Engineering, USC  
-📧 [ntekle@usc.edu](mailto:ntekle@usc.edu)  
-🔗 [LinkedIn](https://linkedin.com/in/noah-tekle) | [GitHub](https://github.com/ntekle99)
-
----
-
-⭐ If you found this project insightful, feel free to **star the repo** or connect — always happy to talk about **GPU systems, efficient compute, and ML infrastructure.**
