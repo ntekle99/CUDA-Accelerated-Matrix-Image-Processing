@@ -61,25 +61,6 @@ Performed 2D convolution on images up to **13,000×13,000 pixels** for blur and 
 - Exposed both kernels through a **shared library (`libconvolve.so`)** using `extern "C"`.  
 - Integrated GPU filtering into Python with `ctypes` and `NumPy`.  
 
-### Example Python Wrapper
-```python
-import ctypes, numpy as np, time
-
-lib = ctypes.cdll.LoadLibrary("./libconvolve.so")
-lib.convolve_gpu.argtypes = [
-    np.ctypeslib.ndpointer(np.float32, ndim=2, flags="C_CONTIGUOUS"),
-    np.ctypeslib.ndpointer(np.float32, ndim=2, flags="C_CONTIGUOUS"),
-    np.ctypeslib.ndpointer(np.float32, ndim=2, flags="C_CONTIGUOUS"),
-    ctypes.c_int
-]
-
-A = np.random.rand(13000, 13000).astype(np.float32)
-B = np.random.rand(7, 7).astype(np.float32)
-C = np.zeros_like(A)
-start = time.time(); lib.convolve_gpu(A, B, C, 13000); end = time.time()
-print(f"Runtime: {end - start:.3f}s")
-
-
 ## 🔬 Analysis & Learnings
 
 - **GPU Parallelism Scales Exponentially:** Even at modest sizes, GPUs achieve 100×–10,000× speedups due to thousands of concurrent threads.  
